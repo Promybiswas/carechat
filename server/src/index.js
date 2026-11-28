@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import reportRoutes from "./routes/reportRoutes.js";
 
 dotenv.config();
 
@@ -16,12 +17,16 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/reports", reportRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);
   if (err.name === "ValidationError") {
     const message = Object.values(err.errors).map((e) => e.message).join(", ");
     return res.status(400).json({ message });
+  }
+  if (err.name === "CastError") {
+    return res.status(400).json({ message: "Invalid id" });
   }
   res.status(500).json({ message: "Something went wrong" });
 });

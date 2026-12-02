@@ -30,3 +30,9 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e8eeec; }
 th { font-size: 13px; color: #5a6f6b; }
 .result-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; gap: 6px; }
+.ai-text { line-height: 1.6; }
+.ai-text p { margin: 0 0 10px; }
+.ai-text ol, .ai-text ul { margin: 0 0 10px; padding-left: 22px; }
+.cursor { display: inline-block; width: 8px; height: 1em; background: #0b6e69; vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }

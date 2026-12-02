@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import ReactMarkdown from "react-markdown";
 import { useAuth } from "../context/AuthContext.jsx";
-import { api } from "../api.js";
+import { api, streamApi } from "../api.js";
 import { formatDate } from "../format.js";
 import StatusPill from "../components/StatusPill.jsx";
 
@@ -22,12 +23,38 @@ export default function ReportDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [aiText, setAiText] = useState("");
+  const [aiStreaming, setAiStreaming] = useState(false);
+  const [aiError, setAiError] = useState("");
+
   useEffect(() => {
     api(`/reports/${id}`, { token })
-      .then(setReport)
+      .then((data) => {
+        setReport(data);
+        setAiText(data.aiSummary || ""); // show a saved summary right away
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [id, token]);
+
+  const handleAnalyze = async () => {
+    setAiText("");
+    setAiError("");
+    setAiStreaming(true);
+    try {
+      await streamApi(`/reports/${id}/analyze`, {
+        token,
+        onEvent: (event, data) => {
+          if (event === "text") setAiText((prev) => prev + data.text);
+          if (event === "error") setAiError(data.message);
+        },
+      });
+    } catch (err) {
+      setAiError(err.message);
+    } finally {
+      setAiStreaming(false);
+    }
+  };
 
   const handleDelete = async () => {
     if (!window.confirm("Delete this report? This can't be undone.")) return;
@@ -74,8 +101,26 @@ export default function ReportDetail() {
         </table>
       </div>
 
+      <div className="card">
+        <div className="topbar" style={{ marginBottom: 0 }}>
+          <strong>AI explanation</strong>
+          <button onClick={handleAnalyze} disabled={aiStreaming}>
+            {aiStreaming ? "Analyzing..." : aiText ? "Analyze again" : "Analyze with AI"}
+          </button>
+        </div>
+        {aiText ? (
+          <div className="ai-text">
+            <ReactMarkdown>{aiText}</ReactMarkdown>
+            {aiStreaming && <span className="cursor" />}
+          </div>
+        ) : (
+          !aiStreaming && <p className="muted">Click Analyze to get a plain-language explanation of these results.</p>
+        )}
+        {aiError && <p className="error">{aiError}</p>}
+      </div>
+
       {report.notes && <p>{report.notes}</p>}
-      <div className="note">Not medical advice. Ask your doctor about any result.</div>
+      <div className="note">AI-generated explanation. Not medical advice. Ask your doctor about any result.</div>
     </div>
   );
 }

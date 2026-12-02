@@ -23,6 +23,8 @@ const reportSchema = new mongoose.Schema(
       validate: [(arr) => arr.length > 0, "Add at least one result"],
     },
     notes: { type: String, trim: true, maxlength: 2000, default: "" },
+    aiSummary: { type: String, default: "" },
+    aiSummaryAt: { type: Date },
   },
   { timestamps: true }
 );

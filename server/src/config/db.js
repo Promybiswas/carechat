@@ -1,3 +1,5 @@
+import dns from "node:dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]); // public DNS that answers the SRV lookup mongodb+srv needs
 import mongoose from "mongoose";
 
 const connectDB = async () => {

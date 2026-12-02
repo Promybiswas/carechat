@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Reports from "./pages/Reports.jsx";
 import NewReport from "./pages/NewReport.jsx";
 import ReportDetail from "./pages/ReportDetail.jsx";
+import Chat from "./pages/Chat.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 const guard = (page) => <ProtectedRoute>{page}</ProtectedRoute>;
@@ -18,6 +19,7 @@ export default function App() {
       <Route path="/reports" element={guard(<Reports />)} />
       <Route path="/reports/new" element={guard(<NewReport />)} />
       <Route path="/reports/:id" element={guard(<ReportDetail />)} />
+      <Route path="/chat" element={guard(<Chat />)} />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );

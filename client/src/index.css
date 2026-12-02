@@ -36,3 +36,13 @@ th { font-size: 13px; color: #5a6f6b; }
 .cursor { display: inline-block; width: 8px; height: 1em; background: #0b6e69; vertical-align: -2px; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+.chat-box { background: #fff; border: 1px solid #d3ddda; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 300px; max-height: 60vh; overflow-y: auto; }
+.bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; line-height: 1.5; }
+.bubble.user { align-self: flex-end; background: #0b6e69; color: #fff; white-space: pre-wrap; border-bottom-right-radius: 4px; }
+.bubble.assistant { align-self: flex-start; background: #e8eeec; border-bottom-left-radius: 4px; }
+.bubble p { margin: 0 0 8px; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble ol, .bubble ul { margin: 0 0 8px; padding-left: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chat-form { display: flex; gap: 8px; margin: 12px 0; }
+.chat-form input { flex: 1; min-width: 0; }

@@ -14,10 +14,14 @@ export async function api(path, { method = "GET", body, token } = {}) {
 }
 
 // POST to a streaming (Server-Sent Events) endpoint and call onEvent for each message
-export async function streamApi(path, { token, onEvent }) {
+export async function streamApi(path, { token, body, onEvent }) {
   const res = await fetch(`/api${path}`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      ...(body && { "Content-Type": "application/json" }),
+    },
+    body: body ? JSON.stringify(body) : undefined,
   });
 
   if (!res.ok) {
